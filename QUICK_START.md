@@ -13,14 +13,21 @@ cd ai-story-forge
 ### または、必要なファイルだけコピー
 最小限必要なファイル：
 - `character-template/CHARACTER.md`
-- `character-template/character-prompts.md`
+- [再開メモ](story-template/RESUME.md)
 
 ## 📝 ステップ2: キャラクター作成（3分）
 
 ### 2-1. CHARACTER.mdをコピー
 ```bash
-cp character-template/CHARACTER.md my-character.md
+mkdir -p my-characters my-stories/最後の手紙
+cp -n character-template/CHARACTER.md my-characters/librarian.md
+cp -n story-template/RESUME.md my-stories/最後の手紙/RESUME.md
 ```
+
+書いた段落は `my-stories/最後の手紙/story.md` に保存します。
+中断するときに同じ場所の `RESUME.md` を埋めておくと、
+次回は `/story resume 最後の手紙` で続きの候補を比べられます。
+[記入例](story-template/examples/resume-example.md)で、人物の視点を確かめてみてください。
 
 ### 2-2. 基本情報を記入
 まず、以下の4項目だけ埋めてください：
@@ -41,7 +48,7 @@ cp character-template/CHARACTER.md my-character.md
 ```
 
 #### その他のAIツールの場合
-`character-prompts.md`のStep 1をコピーして、お使いのAI（Claude、ChatGPT等）に投げてください：
+次の例の「基本設定」を自分の人物に合わせて、AI に渡します。
 
 ```
 次の人物の最も大切にしている価値観を1つだけ設定してください。
@@ -113,8 +120,8 @@ AIに以下を聞いてください：
 ### もう少し時間がある場合（+10分）
 
 1. **キャラクターを深める**
-   - `character-prompts.md`のStep 2-5を順番に実行
-   - 各ステップの回答をCHARACTER.mdに記入
+   - [動機の例](character-template/motivation-list.md)から迷いそうな出来事を選ぶ
+   - そのとき何を守ろうとするかを `my-characters/librarian.md` に書く
 
 2. **物語を具体化する**
    - `story-template/STORY.md`を使用

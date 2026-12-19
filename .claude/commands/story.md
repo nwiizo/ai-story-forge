@@ -17,6 +17,22 @@ description: "段階的に物語を構築するためのコマンド"
 - `scene [タイトル] [シーン番号]` → 特定シーンの詳細作成
 - `expand [タイトル]` → 短編を長編に展開
 - `analyze [タイトル]` → 物語構造の分析
+- `resume [タイトル]` → 次の手順で前の場面から再開
+
+## 続きを書くとき
+
+指定された草稿と、その作品の再開メモだけを使う。タイトルだけなら、
+`my-stories/<タイトル>/story.md` と、同じ場所の `RESUME.md` を読む。
+タイトルは作品名として扱い、親ディレクトリや絶対パスをたどらない。
+作品を特定できないときは、直前の段落を貼ってもらう。
+メモがなければ草稿に明記された事実から仮のメモを会話に出す。
+空欄を想像で埋めたり、記入例を作品の設定として使ったりしない。
+登場人物が知っていることと読者だけが知っていることを分ける。
+草稿とメモが矛盾する場合は、その一点を確認して止める。
+一致したら次の行動を二つ、根拠を添えて提案する。
+選ばれた行動だけを本文案に反映し、元のファイルに上書きしない。
+最後に、次回のために変わった事実だけをメモの追記案として示す。
+ここで終了し、新規作品の構築手順には進まない。
 
 ## 段階的構築プロセス
 
@@ -107,6 +123,7 @@ Assistant: 「最後の手紙」第2シーン：老婦人との出会い
 my-stories/
 └── [作品名]/
     ├── story.md          # メインストーリー
+    ├── RESUME.md         # 直前の場面と知識の差
     ├── outline.md        # プロット・構成
     ├── characters/       # この作品のキャラクター
     ├── scenes/          # 個別シーンファイル
@@ -120,13 +137,14 @@ my-stories/
 ### 新規プロジェクトの開始
 ```bash
 # 物語用のディレクトリを作成
-mkdir -p my-stories/new-story/scenes
+mkdir -p my-stories/new-story/scenes my-stories/new-story/characters
 
 # テンプレートをコピー
-cp story-template/STORY.md my-stories/new-story/story.md
+cp -n story-template/STORY.md my-stories/new-story/story.md
+cp -n story-template/RESUME.md my-stories/new-story/RESUME.md
 
 # キャラクターも関連付け
-cp my-characters/protagonist.character.md my-stories/new-story/characters/
+cp -n my-characters/protagonist.character.md my-stories/new-story/characters/
 ```
 
 ### バージョン管理

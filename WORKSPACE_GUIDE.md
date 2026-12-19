@@ -113,6 +113,7 @@ Claude Code v1.0.25以降では、コマンドに引数を渡すことができ�
 
 # 物語作成（引数付き）
 /story plot "最後の手紙"           # タイトル指定で構築
+/story resume "最後の手紙"         # 草稿と同じ場所の RESUME.md を使って再開
 /story structure "デジタルの亡霊"   # 構成作成
 /story theme "人間とAIの共存"      # テーマから構築
 # → 保存先: my-stories/[story-title]/story.md
@@ -148,10 +149,12 @@ cp character-template/CHARACTER.md my-characters/new-character.character.md
 /character develop new-character
 
 # 物語テンプレートをコピーして開始
-cp story-template/STORY.md my-stories/new-story/story.md
+mkdir -p my-stories/new-story
+cp -n story-template/STORY.md my-stories/new-story/story.md
+cp -n story-template/RESUME.md my-stories/new-story/RESUME.md
 
 # Claude Codeで構築
-/story develop new-story
+/story plot new-story
 ```
 
 ## 効率的なワークフロー

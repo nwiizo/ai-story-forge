@@ -1,12 +1,20 @@
 # AI Story Forge - AIと共に物語を鍛える工房
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/badge/version-0.0.2-blue.svg)](https://github.com/nwiizo/ai-story-forge/releases)
+[![Version](https://img.shields.io/badge/version-0.1.0-blue.svg)](ROADMAP.md)
 [![Language](https://img.shields.io/badge/language-Japanese-green.svg)](https://github.com/nwiizo/ai-story-forge)
 
 生成AIを活用した小説創作のための実践的なテンプレート集。キャラクターの一貫性を保ちながら、魅力的な物語を効率的に創作するためのシステムです。
 
-## 📌 最新情報 (v0.0.3)
+## v0.1.0 で物語の続きを書く
+
+前回の草稿と同じ場所に[再開メモ](story-template/RESUME.md)をコピーし、
+最後の行動と人物がまだ知らない事実を一つずつ書きます。
+`/story resume 最後の手紙` を実行すると、続きを二案から選べます。
+ほかの環境ではメモと直前の段落を会話に貼り付けます。
+[記入例](story-template/examples/resume-example.md) · [ロードマップ](ROADMAP.md)
+
+### v0.0.3
 
 - 🆕 **Claude Code v1.0.25対応**: スラッシュコマンドに引数を渡せるように改善
 - 🆕 **コマンド機能強化**: `/character new`、`/scene dialogue 佐藤明日香 緊張`など、引数付きコマンドに対応
@@ -49,11 +57,13 @@
 ai-story-forge/
 ├── character-template/     # キャラクターテンプレート
 │   ├── CHARACTER.md       # メインテンプレート
+│   ├── motivation-list.md
 │   ├── character-prompts.md
 │   ├── examples/
 │   └── tips.md
 ├── story-template/        # 物語作成テンプレート
 │   ├── STORY.md
+│   ├── RESUME.md
 │   ├── story-prompts.md
 │   ├── examples/
 │   └── techniques.md
