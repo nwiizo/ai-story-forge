@@ -188,7 +188,7 @@ cache/
 !.claude/
 !.claude/commands/
 
-# ドキュメントは追跡する
-!README.md
-!QUICK_START.md
-!LICENSE
+# ルートのドキュメントだけを例外にする
+!/README.md
+!/QUICK_START.md
+!/LICENSE

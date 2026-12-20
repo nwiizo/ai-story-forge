@@ -1,171 +1,46 @@
-# AI Story Forge - AIと共に物語を鍛える工房
+# AI Story Forge
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/badge/version-0.1.0-blue.svg)](ROADMAP.md)
-[![Language](https://img.shields.io/badge/language-Japanese-green.svg)](https://github.com/nwiizo/ai-story-forge)
+[![Version](https://img.shields.io/badge/version-0.1.1-blue.svg)](https://github.com/nwiizo/ai-story-forge/releases/tag/v0.1.1)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-生成AIを活用した小説創作のための実践的なテンプレート集。キャラクターの一貫性を保ちながら、魅力的な物語を効率的に創作するためのシステムです。
+小説の続きを書くとき、前の章で読者に明かした秘密を、主人公がうっかり口にしてしまうことがあります。
+AI Story Forge は、人物が何を望み、いつ何を知ったかを原稿に戻って確かめるための日本語のテンプレートと Claude Code のコマンド集です。
 
-## v0.1.0 で物語の続きを書く
+## v0.1.1 で視点を戻す
 
-前回の草稿と同じ場所に[再開メモ](story-template/RESUME.md)をコピーし、
-最後の行動と人物がまだ知らない事実を一つずつ書きます。
-`/story resume 最後の手紙` を実行すると、続きを二案から選べます。
-ほかの環境ではメモと直前の段落を会話に貼り付けます。
-[記入例](story-template/examples/resume-example.md) · [ロードマップ](ROADMAP.md)
+司書の明日香が返却本から封筒を拾います。次の場面で、読者は差出人の藤が退職届をなくしたと知ります。
+藤が電話で「さっき返した本に、封筒を挟んだままでした」と伝えたところで、明日香に視点を戻します。
 
-### v0.0.3
-
-- 🆕 **Claude Code v1.0.25対応**: スラッシュコマンドに引数を渡せるように改善
-- 🆕 **コマンド機能強化**: `/character new`、`/scene dialogue 佐藤明日香 緊張`など、引数付きコマンドに対応
-- 🆕 **ドキュメント更新**: QUICK_START.mdとWORKSPACE_GUIDE.mdにコマンド例を追加
-
-### v0.0.2の機能
-- **ワークスペース管理機能**: 個人の作品を安全に管理できる`.gitignore`設定
-- **動機ベースのキャラクター作成**: 「何をしたい人なのか」から始める新しいアプローチ
-- **Claude統合コマンド**: `/character`、`/story`、`/scene`などの専用コマンド
-
-## 🎯 このプロジェクトが解決する課題
-
-- **キャラクターの一貫性崩壊**: AIが文脈を忘れ、キャラクターの性格が変わってしまう
-- **物理的な矛盾**: 場所や時間の整合性が取れなくなる
-- **感情の不自然な変化**: 唐突な心変わりや説明のない感情変化
-- **中だるみする物語**: 構成の甘さによる読者離れ
-
-## 🚀 特徴
-
-### 1. 3層構造キャラクター設定
-- **不変コア**: 物語を通じて絶対に変わらない価値観
-- **準安定層**: 状況により変化するが一定範囲内の要素
-- **可変層**: シーンに応じて柔軟に変更可能な要素
-
-### 2. 段階的物語構築
-- **Phase 1**: 骨組み（スケルトン）の作成
-- **Phase 2**: 重要シーンの特定
-- **Phase 3**: シーンの詳細設計
-
-### 3. 5軸品質評価
-- キャラクター一貫性
-- 物理的論理性
-- 心理的自然さ
-- 読みやすさ
-- 感情的インパクト
-
-## 📁 プロジェクト構造
-
-```
-ai-story-forge/
-├── character-template/     # キャラクターテンプレート
-│   ├── CHARACTER.md       # メインテンプレート
-│   ├── motivation-list.md
-│   ├── character-prompts.md
-│   ├── examples/
-│   └── tips.md
-├── story-template/        # 物語作成テンプレート
-│   ├── STORY.md
-│   ├── RESUME.md
-│   ├── story-prompts.md
-│   ├── examples/
-│   └── techniques.md
-├── quality-check/         # 品質チェック
-│   ├── checklist.md
-│   └── common-problems.md
-└── resources/            # 参考資料
-    ├── principles.md
-    ├── constraints.md
-    └── workflow.md
+```text
+/story resume "最後の手紙" --pov 明日香
 ```
 
-## 🏃‍♂️ クイックスタート
+明日香は中身を知りません。返した本の題名を尋ねるか、封筒の特徴を聞くか。
+二案から選ぶと、本文案と次回のための追記案が別々に返ります。
+[草稿と応答の例](story-template/examples/viewpoint-switch.md)で、実際に試せます。
 
-5分で始められます！詳細は[QUICK_START.md](./QUICK_START.md)をご覧ください。
+## 始め方
 
-1. リポジトリをクローン
-2. `character-template/CHARACTER.md`をコピー
-3. 基本情報を記入
-4. プロンプト集を使ってAIと対話
-5. 物語の執筆開始
+- **Claude Code を使う場合**　このリポジトリを開き、[クイックスタート](QUICK_START.md) の例を試します。コマンドは利用中のモデルを使います。
+- **ほかのチャットを使う場合**　直前の段落と[再開メモ](story-template/RESUME.md)の依頼文を会話に貼ります。以前の六項目のメモも使えます。
 
-作品の管理方法については[WORKSPACE_GUIDE.md](./WORKSPACE_GUIDE.md)をご覧ください。
+## 書いている途中で迷ったら
 
-## 💡 使用例
+| やりたいこと | Claude Code での例 | 参考にする資料 |
+| --- | --- | --- |
+| この人がなぜそうしたかを確かめる | `/character check 明日香` | [人物設定の三層](character-template/CHARACTER.md)・[動機の例](character-template/motivation-list.md) |
+| 結末から重要な場面を選ぶ | `/story plot "最後の手紙"` | [物語の骨組み](story-template/STORY.md) |
+| 前の段落から場面を移す | `/scene transition 明日香 静か` | [描写の手がかり](story-template/techniques.md) |
+| 二人の本音を隠して会話を書く | `/dialogue conflict 明日香 藤 --subtext` | [台詞の指定方法](QUICK_START.md#台詞と場面を書く) |
+| 読者がつまずく一文を直す | `/quality scene 電話 --fix` | [五つの観点](quality-check/checklist.md)・[よくある問題](quality-check/common-problems.md) |
 
-### キャラクター作成の例
+[作品の置き場所と保存方法](WORKSPACE_GUIDE.md) ・ [人物用の依頼文](character-template/character-prompts.md) ・ [物語用の依頼文](story-template/story-prompts.md) ・ [長い原稿の扱い](resources/constraints.md)
 
-```markdown
-# キャラクター設定書
+## コマンドを改良する
 
-## 基本情報
-**名前**: 佐藤 明日香
-**年齢**: 28歳
-**職業**: 図書館司書
-**一言で表すと**: 「本を通じて人々の心を繋ぐ、静かな情熱家」
+[評価用の原稿と結果](evaluation/README.md)には、同じモデルで v0.1.0 と v0.1.1 の応答を比べた記録があります。
+[ロードマップ](ROADMAP.md) では、前の章を直したときに後の台詞への影響を確かめる手順を次の課題にしています。
 
-## 第1層：不変コア
-### 核となる価値観
-**「知識を共有することで、人々の可能性を広げたい」**
-```
+不具合や提案は [Issues](https://github.com/nwiizo/ai-story-forge/issues) へ。未公開の原稿は架空の短い例に置き換えてください。
 
-## 🎓 プロンプトエンジニアリング5原則
-
-本プロジェクトは以下の原則に基づいています：
-
-1. **明確性の原則**: 曖昧さを排除し、具体的な指示を与える
-2. **制約活用の原則**: LLMの限界を理解し、それを前提とした設計
-3. **段階的構築の原則**: 複雑なタスクを小さなステップに分解
-4. **文脈保持の原則**: 重要な情報を適切に配置し、一貫性を保つ
-5. **検証可能性の原則**: 出力の品質を客観的に評価できる仕組み
-
-
-## 📈 効果的な使い方
-
-### Week 1: キャラクター確立
-- CHARACTER.mdを作成（30分）
-- 5ステップでAIと対話（30分）
-- 一貫性チェック（15分）
-
-### Week 2: 物語構築
-- STORY.md Phase1作成（30分）
-- 重要シーンの特定（30分）
-- 1シーンを詳細に（45分）
-
-### Week 3: 執筆と改善
-- 各シーン執筆（1シーン1時間）
-- 品質チェック（各15分）
-- 通し読みで最終調整
-
-## 🤝 コントリビューション
-
-このプロジェクトは、AIと人間の創造的な協働を探求する全ての方の貢献を歓迎します。
-
-- バグ報告・機能提案: [Issues](https://github.com/nwiizo/ai-story-forge/issues)
-- プルリクエスト: テンプレートの改善、新しい例の追加など
-
-## 📋 更新履歴
-
-### v0.0.2 (2025-06-29)
-- ワークスペース管理機能の追加
-- `.gitignore`による個人作品の保護
-- ワークスペースガイドの作成
-
-### v0.0.1 (2025-06-29)
-- 初回リリース
-- 基本テンプレートシステム
-- Claude統合コマンド
-- 動機ベースのキャラクター作成
-
-## 📜 ライセンス
-
-このプロジェクトはMITライセンスの下で公開されています。
-
-## 🙏 謝辞
-
-このプロジェクトは、プロンプトエンジニアリングと物語創作の分野で活躍する多くの先駆者たちの知見に深く影響を受けています。
-
-AI技術の可能性を探求し続ける研究者の皆様、物語構造やキャラクター造形の理論を体系化してきた作家・脚本家の皆様、そしてAIと人間の創造的な協働という新しい領域を開拓し続けるすべての実践者に心から感謝いたします。
-
-このプロジェクトが、次世代の物語創作者たちの一助となることを願っています。
-
----
-
-**「制約を創造性に変える」** - それがAI Story Forgeの理念です。
+[MIT ライセンス](LICENSE)
